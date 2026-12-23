@@ -1,34 +1,33 @@
 # snUAEkerhead
 
-A static landing page for snUAEkerhead, with About, Exploration and Enquiries in an accessible dialog menu. The site uses local fonts and images; no build or runtime dependencies are required.
-
-From this repository, preview with:
+Static website for [snUAEkerhead](https://snuaekerhead.ae/). No build step, third-party requests, analytics, or backend. Run from this folder.
 
 ```sh
-python3 -m http.server 4173
+python3 -m http.server 4173 --bind 127.0.0.1
 ```
 
-Open `http://127.0.0.1:4173/`. Run the regression checks with Node.js:
+Open http://127.0.0.1:4173/. Run the regression tests with Node.js.
 
 ```sh
 node --check site.js
-node --test tests/site.test.cjs
+node --check campaign.js
+node --test tests/*.test.cjs
 ```
 
-The checks exercise navigation, interrupted transitions, focus, automatic motion suspension and local dependencies. Native dialog behavior, transition easing and responsive image framing also require browser checks.
+## Editing the site
 
-When changing the script or stylesheet, update its asset version in `index.html` so cached browser assets match the current markup.
+- `index.html` contains the landing page, menu and three stories. Update both the dialog and the no-script text. A test checks that they match. Enquiries opens the visitor’s mail app at enquiries@snuaekerhead.ae.
+- `site.js` manages the dialog, fragment URLs, focus restoration, motion preferences and interrupted transitions. Opening and closing durations in the CSS must stay below their JavaScript timeout fallbacks.
+- `campaign.js` handles manual previous and next controls, keyboard navigation and horizontal swipes. Keep image order, captions and the total count in sync. Before showing a new image, the script waits for it to decode. A later selection supersedes any pending one.
+- Update the asset version in the HTML whenever a stylesheet or script changes. Keep the first image and its preload candidates and sizes identical. The social preview uses an absolute URL on the canonical domain in `CNAME`.
+- Validate the cover, gallery, keyboard focus, narrow phone landscape, tablet portrait, reduced motion and panel scrolling in a browser. The cover fits typical viewports and allows scrolling on exceptionally short screens or with enlarged text.
 
-The hero photograph pans and zooms over 12 seconds, then returns over 12 seconds. Reduced-motion preferences disable animation, and open dialogs or hidden documents suspend it.
+## Art direction
 
-The interactive landing fits the available viewport height, adapting its spacing and composition for portrait and landscape screens. Enquiries and Menu sit over the photograph’s upper-right corner on desktop and mobile, with a stationary dark gradient for contrast. There is no separate page header or footer navigation. Longer editorial content scrolls inside the menu panel. Very short windows and the no-JavaScript reading view retain normal scrolling so text and controls remain accessible.
+The UAE × Japan tee opens the Travel Series. The first two frames are generated views of the back (東京 above TOKYO just below the collar) and front (the multilingual chest print and the outside of the hem tag). The UAE flag faces out and the Japanese flag faces in. When changing the crop, check that the collar print and outer flag remain visible throughout the pan. A generated Dubai cityscape closes the gallery.
 
-The menu and editorial sections share a stable panel width. Opening takes 520 ms and closing takes 380 ms, with a fading backdrop; content changes fade out over 160 ms and in over 240 ms. The dialog retains its modal focus boundary and scroll lock until exit completes. Reduced motion and hidden tabs settle pending transitions immediately. Interrupted navigation uses the latest destination. Keyboard focus moved deliberately to a persistent header control remains there while the next section appears; settling an incoming transition preserves reading position.
+The model wears the plastisol screen print. The lettering follows the drape of the shirt. Exploration shows both designs embroidered on a single sheet of black jersey (`images/uae-japan-embroidery.webp`). Keep the chest lettering and the smaller Tokyo motif clear of the fade at the edges. The Arabic signature uses the earlier supplied lettering.
 
-About presents our UAE foundation, personal-style perspective and design approach as one narrative under “Presence and control.” Exploration presents cultural learning and design influences in one narrative headed “What we bring back.” The developing Travel Series remains clearly distinguished from released products. The navigation previews each destination. Editorial sections contain no duplicated hero imagery; the same content remains available without JavaScript. The hero photograph has no repeated caption strip.
+The opening pan of each image runs for up to 4.8 seconds. Switching between shirt views adds a short directional movement. Dubai uses a crossfade. Animations pause behind the dialog or in a hidden tab. Reduced motion disables animations and transitions.
 
-Enquiries provide a direct email link to `enquiries@snuaekerhead.ae`. Visitors write through their email application; the site has no enquiry form or backend.
-
-The favicon and touch icon use the selected unbranded sneaker silhouette in ivory on charcoal. The self-contained SVG is the master; a 64px PNG, a 16/32/48px ICO and a 180px touch icon provide raster fallbacks. Explicit icon dimensions and versioned URLs help browsers refresh cached icons; the root `favicon.ico` remains available for automatic discovery. The hero presents the single “Always Exploring” headline without an emblem. The larger serif headline scales with the viewport; its supporting sentence stays on one line on desktop and wraps naturally on mobile. The supplied photographs and brand artwork remain the sources for the delivered assets. Instrument Sans and Newsreader are self-hosted with their SIL Open Font Licenses in `fonts/`. Instrument Sans carries the identity, supporting text, navigation and reading text. Newsreader sets the hero headline and the three editorial panel titles, including their no-JavaScript equivalents. Both editorial sections use the same pullquote treatment. The shared scale uses 14px utilities, 16–17px body text and 32px menu labels and 32–34px serif panel titles; hero sizes adapt to the viewport. Short screens reclaim spacing rather than reducing body text. The former fonts remain as inactive source assets.
-
-`CNAME` retains the custom domain `snuaekerhead.ae`.
+Anton sets the cover and menu, Newsreader the wordmark and editorial headings, and Instrument Sans the reading text and controls. See `fonts/SOURCES.txt` for attribution and licenses. The sneaker favicon remains available in SVG, PNG, ICO and Apple touch formats.

@@ -1,8 +1,15 @@
-Current main family: Instrument Sans
+Cover and navigation: Anton
+https://github.com/google/fonts/tree/main/ofl/anton
+https://fonts.gstatic.com/s/anton/v27/1Ptgg87LROyAm3Kz-C8CSKlv.woff2
+Latin WOFF2, regular 400, served locally.
+License: Anton-OFL.txt
+Retrieved: 2026-12-22
+
+Body and controls: Instrument Sans
 https://github.com/Instrument/instrument-sans
 https://github.com/google/fonts/tree/main/ofl/instrumentsans
 Source: InstrumentSans[wdth,wght].ttf from the official Google Fonts repository.
-Weight range 400-700; the site uses 400 and 500.
+Weight range 400-700.
 Width fixed at the original default of 100. Latin/Latin Extended-A and common
 punctuation subset, converted to WOFF2 using FontTools.
 License: InstrumentSans-OFL.txt
@@ -10,7 +17,7 @@ Retrieved: 2026-11-07
 
 The webfont is served locally; the site makes no requests to Google Fonts.
 
-Hero and section-title family: Newsreader
+Wordmark, section titles and pull quotes: Newsreader
 https://github.com/productiontype/Newsreader
 https://github.com/google/fonts/tree/main/ofl/newsreader
 Source: Newsreader[opsz,wght].ttf from the official Google Fonts repository.
