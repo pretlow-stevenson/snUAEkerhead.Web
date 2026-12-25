@@ -164,7 +164,6 @@ body[data-motion] .campaign-images .has-turn {
   text-transform: uppercase;
   letter-spacing: .14em;
 }
-.flags { width: 3.5rem; }
 .campaign-caption span { color: #ddd9d1; font-weight: 500; }
 .campaign-caption b { font-weight: inherit; }
 .campaign-caption span::before { content: ''; display: inline-block; vertical-align: middle; width: 2rem; margin-right: .9rem; border-top: 1px solid currentColor; }
@@ -446,7 +445,6 @@ h1::after {
   .menu-button svg { width: 23px; }
   .campaign-caption p { gap: .6rem; font-size: .75rem; letter-spacing: .095em; }
   .campaign-caption span::before { width: 1rem; margin-right: .6rem; }
-  .flags { width: 2.65rem; }
   .globe { width: 1.65rem; }
   .arabic-art { width: 6.4rem; }
   .signoff { gap: .55rem; }
