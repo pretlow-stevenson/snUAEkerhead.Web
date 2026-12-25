@@ -24,10 +24,10 @@ node --test tests/*.test.cjs
 
 ## Art direction
 
-The UAE × Japan tee opens the Travel Series. The first two frames are generated views of the back (東京 above TOKYO just below the collar) and front (the multilingual chest print and the outside of the hem tag). The UAE flag faces out and the Japanese flag faces in. When changing the crop, check that the collar print and outer flag remain visible throughout the pan. A generated Dubai cityscape closes the gallery.
+In Rotation opens with the UAE × Japan tee. The first two frames are generated views of the back (東京 above TOKYO just below the collar) and front (the multilingual chest print and the outside of the hem tag). The UAE flag faces out and the Japanese flag faces in. When changing the crop, check that the collar print and outer flag remain visible throughout the pan. A generated Dubai cityscape closes the gallery.
 
-The model wears the plastisol screen print. The lettering follows the drape of the shirt. Exploration shows both designs embroidered on a single sheet of black jersey (`images/uae-japan-embroidery.webp`). Keep the chest lettering and the smaller Tokyo motif clear of the fade at the edges. The Arabic signature uses the earlier supplied lettering.
+The model wears the plastisol screen print. The lettering follows the drape of the shirt. Exploration shows the chest and collar embroidery studies together on a transparent background (`images/uae-japan-motifs.webp`). The Arabic signature uses the earlier supplied lettering.
 
 The opening pan of each image runs for up to 4.8 seconds. Switching between shirt views adds a short directional movement. Dubai uses a crossfade. Animations pause behind the dialog or in a hidden tab. Reduced motion disables animations and transitions.
 
-Anton sets the cover and menu, Newsreader the wordmark and editorial headings, and Instrument Sans the reading text and controls. See `fonts/SOURCES.txt` for attribution and licenses. The sneaker favicon remains available in SVG, PNG, ICO and Apple touch formats.
+Source Serif 4 sets the wordmark. Anton sets the cover and menu, Newsreader the editorial headings, and Instrument Sans the reading text and controls. See `fonts/SOURCES.txt` for attribution and licenses. The sneaker favicon remains available in SVG, PNG, ICO and Apple touch formats.

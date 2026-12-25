@@ -5,6 +5,12 @@
   font-display: swap;
 }
 @font-face {
+  font-family: 'Source Serif 4';
+  src: url('fonts/source-serif-4-latin.woff2') format('woff2');
+  font-weight: 325;
+  font-display: swap;
+}
+@font-face {
   font-family: 'Newsreader';
   src: url('fonts/newsreader-latin.woff2') format('woff2');
   font-weight: 500;
@@ -22,7 +28,8 @@
   --white: #f6f3ec;
   --gold: #d9ba87;
   --red: #ff402e;
-  --rule: #3a3938;
+  --oxblood: #42171c;
+  --rule: rgb(246 243 236 / .23);
   --font: 'Instrument Sans', Arial, sans-serif;
   --editorial: 'Newsreader', Georgia, serif;
   --display: 'Anton', Impact, 'Arial Narrow', sans-serif;
@@ -82,18 +89,25 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--gold); outline-
 }
 .campaign-images .is-active { opacity: 1; }
 .campaign-images [data-tee] {
+  --headroom: calc(max(var(--edge), env(safe-area-inset-top)) + 1.75rem);
+  --camera-start: scale(1.13) translate(1.5%, 0);
+  top: var(--headroom);
   object-position: 69% 13%;
-  transform-origin: 72% 8%;
+  transform-origin: 72% 6%;
 }
 .campaign-images [data-tee="front"] {
-  --camera-start: scale(1.09) translate(.5%, -1%);
-  transform-origin: 74% 35%;
+  --camera-start: scale(1.06) translate(1.75%, 0);
+  --turn-scale: 1.015;
+  transform-origin: 74% 24%;
 }
-/* Keep the hem above the gallery controls on wide, short screens. */
-@media (min-aspect-ratio: 16/9) {
+/* Reserve space under navigation without cropping the hem on wide screens. */
+@media (aspect-ratio > 1/1) {
   .campaign-images [data-tee] {
-    max-width: 178dvh;
-    mask-image: linear-gradient(to right, transparent, black 24%);
+    --photo-height: calc(100dvh - var(--headroom) - var(--footroom, 0px));
+    height: var(--photo-height);
+    max-width: calc(var(--photo-height) * 1.78);
+    mask-image: linear-gradient(transparent, black 3%, black 90%, transparent), linear-gradient(to right, transparent, black 24%);
+    mask-composite: intersect;
   }
 }
 .campaign-images .dubai { object-position: 72% 18%; }
@@ -101,7 +115,8 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--gold); outline-
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgb(0 0 0 / .82), rgb(0 0 0 / .55) calc(var(--edge) + 44px), transparent 26%, transparent 76%, rgb(0 0 0 / .88)),
+  background: radial-gradient(ellipse 24rem 8rem at calc(100% - var(--gutter) - 8rem) calc(100% - var(--edge) - 1.5rem), rgb(0 0 0 / .64), transparent),
+              linear-gradient(180deg, rgb(0 0 0 / .6), transparent calc(var(--edge) + 5rem), transparent 78%, rgb(0 0 0 / .9)),
               linear-gradient(90deg, rgb(0 0 0 / .6), rgb(0 0 0 / .38) 35%, transparent 58%);
 }
 /* Freeze the outgoing frame at its current scale until its crossfade finishes. */
@@ -122,7 +137,7 @@ body[data-motion] .campaign-images .has-turn {
 }
 .campaign-images [data-tee="back"] { --turn-offset: -1.5%; }
 @keyframes turn {
-  from { translate: var(--turn-offset, 3%) 0; scale: 1.06; }
+  from { translate: var(--turn-offset, 3%) 0; scale: var(--turn-scale, 1.06); }
   to { translate: none; scale: none; }
 }
 
@@ -132,15 +147,15 @@ body[data-motion] .campaign-images .has-turn {
 }
 .hero-top, .hero-base { justify-content: space-between; gap: 1rem; }
 .wordmark {
-  font: 500 clamp(1.125rem, 1.55vw, 1.6rem)/1 var(--editorial);
-  padding-top: .2em;
+  font: 325 clamp(1.125rem, 1.55vw, 1.6rem)/1 'Source Serif 4', Georgia, serif;
+  font-variation-settings: 'opsz' 18;
   text-transform: uppercase;
-  letter-spacing: .235em;
+  letter-spacing: .2em;
   white-space: nowrap;
 }
 .wordmark span { color: var(--gold); }
 .hero-actions { gap: clamp(1.75rem, 3.4vw, 4rem); }
-.hero-contact, .menu-button, .panel-back, .explore-link, .story-link {
+.hero-contact, .menu-button, .panel-back, .story-link {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
@@ -165,10 +180,9 @@ body[data-motion] .campaign-images .has-turn {
   letter-spacing: .14em;
 }
 .campaign-caption span { color: #ddd9d1; font-weight: 500; }
-.campaign-caption b { font-weight: inherit; }
 .campaign-caption span::before { content: ''; display: inline-block; vertical-align: middle; width: 2rem; margin-right: .9rem; border-top: 1px solid currentColor; }
 h1 {
-  margin: clamp(1.25rem, 3.3vh, 2.25rem) 0 clamp(1.75rem, 5.4vh, 4rem) -.025em;
+  margin: clamp(1.25rem, 3.3vh, 2.25rem) 0 .21em -.025em;
   font: 400 min(10.45vw, 18vh)/.96 var(--display);
   text-transform: uppercase;
   letter-spacing: -.025em;
@@ -189,22 +203,14 @@ h1::after {
   background: url('images/strike.svg') no-repeat center / 100% 100%;
   transform: rotate(-1.5deg);
 }
-.hero-copy {
-  line-height: 1.45;
-  font-size: clamp(1.0625rem, 1.35vw, 1.375rem);
-  letter-spacing: .005em;
-  text-shadow: 0 1px 6px #000;
-}
-.explore-link, .story-link {
+.story-link {
   gap: 1.8rem;
   margin-top: clamp(1rem, 3vh, 2.3rem);
   border-bottom: 1px solid;
+  color: var(--white);
 }
-.explore-link svg { width: 1.25rem; transition: transform .35s; }
-.explore-link:hover, .story-link:hover { color: var(--gold); }
-.story-link { color: var(--white); }
+.story-link:hover { color: var(--gold); }
 .story-link::after { content: ''; width: 1rem; height: 1rem; background: linear-gradient(currentColor 0 0) center/1px 100% no-repeat, linear-gradient(currentColor 0 0) center/100% 1px no-repeat; }
-.explore-link:hover svg { transform: rotate(90deg); }
 .signoff { color: var(--gold); gap: 1rem; }
 .globe { width: 2.15rem; }
 .arabic-art { width: 8.1rem; }
@@ -236,7 +242,7 @@ h1::after {
   margin: 0;
   padding: 0;
   border: none;
-  background: #0e0e0e;
+  background: var(--oxblood);
   color: var(--white);
   overflow: hidden;
   transform: translateX(100%);
@@ -269,7 +275,7 @@ h1::after {
   padding: 1.75rem var(--panel-gutter) max(4rem, env(safe-area-inset-bottom));
   scrollbar-width: thin;
   scrollbar-gutter: stable;
-  scrollbar-color: #696560 transparent;
+  scrollbar-color: rgb(246 243 236 / .5) transparent;
   overscroll-behavior: contain;
 }
 .menu-view, [data-pane="enquiries"] { margin: auto 0; padding-bottom: 5vh; }
@@ -306,7 +312,7 @@ h1::after {
 .content-pane h2:focus, .menu-view h2:focus { outline: none; }
 .content-copy {
   container-type: inline-size;
-  color: #d0cdc8;
+  color: #e8dcd7;
   line-height: 1.65;
   max-width: 60ch;
   text-wrap: pretty;
@@ -341,24 +347,14 @@ h1::after {
   text-wrap: balance;
   letter-spacing: -.015em;
 }
-@container (width < 36rem) {
-  .content-principle span { display: block; }
+.artwork {
+  max-width: 30rem;
+  margin: .75rem auto 0;
 }
-
-/* Feather the cloth into the page, keeping the lettering at full opacity. */
-.embroidery-sheet {
-  margin: .75rem calc(-1 * var(--panel-gutter, var(--gutter))) 1.75rem;
-}
-.embroidery-sheet img {
+.artwork img {
   display: block;
   width: 100%;
   height: auto;
-  /* The last stitches end at 90.4%. Ease out below them and fade the corners earlier. */
-  mask-image:
-    linear-gradient(transparent, black 9%, black 90.5%, rgb(0 0 0 / .88) 92%, rgb(0 0 0 / .5) 94.5%, rgb(0 0 0 / .12) 97%, transparent 99%),
-    linear-gradient(to right, transparent, black 10%, black 90%, transparent),
-    radial-gradient(ellipse 74% 90% at 50% 15%, black 89%, transparent 100%);
-  mask-composite: intersect;
 }
 .destination-heading p, .artwork-label {
   color: var(--gold);
@@ -390,12 +386,8 @@ h1::after {
   max-width: 100%;
 }
 .contact-address:hover { color: var(--white); }
-.no-script { margin: auto; max-width: 46rem; padding: 2rem var(--gutter); }
+.no-script { margin: auto; max-width: 46rem; padding: 2rem var(--gutter); background: var(--oxblood); }
 .no-script section { padding-block: 2rem; }
-
-@media (max-width: 960px), (max-aspect-ratio: 1/1) {
-  .campaign-caption b { display: none; }
-}
 
 /* Size the portrait photo against the space above the type, even if the copy wraps. */
 @media (max-aspect-ratio: 1/1) {
@@ -411,30 +403,27 @@ h1::after {
   .campaign-images { grid-row: 1 / 2; height: 136%; }
   .campaign-images img { object-position: 82% 50%; transform-origin: 60% 50%; }
   .campaign-images [data-tee] {
-    --headroom: calc(max(var(--edge), env(safe-area-inset-top)) + 2rem);
-    top: var(--headroom);
-    height: calc(100% - var(--headroom));
-    object-position: 84% 20%;
+    --headroom: calc(max(var(--edge), env(safe-area-inset-top)) + 2.5rem);
+    height: calc(86% - var(--headroom));
+    object-position: 83% 20%;
     transform-origin: 55% 6%;
-    mask-image: linear-gradient(transparent, black 6%);
+    mask-image: linear-gradient(transparent, black 3%, black 86%, transparent);
   }
   /* Leave the hem label visible above the caption throughout the pan. */
   .campaign-images [data-tee="front"] {
     width: auto;
     height: calc(76% - var(--headroom));
-    transform-origin: 75% 35%;
-    mask-image: linear-gradient(transparent, black 6%, black 84%, transparent),
+    transform-origin: 75% 20%;
+    mask-image: linear-gradient(transparent, black 3%, black 86%, transparent),
                 linear-gradient(to right, transparent, black 18%);
     mask-composite: intersect;
   }
   .campaign-images .dubai { object-position: 85% top; }
   .campaign-images::after {
-    background: linear-gradient(180deg, rgb(0 0 0 / .82), rgb(0 0 0 / .55) calc(var(--edge) + 44px), transparent 32%, transparent 62%, rgb(7 7 7 / .8) 74%, var(--black) 94%);
+    background: linear-gradient(180deg, rgb(0 0 0 / .72), transparent calc(var(--edge) + 5rem), transparent 62%, rgb(7 7 7 / .8) 74%, var(--black) 86%);
   }
   .hero-statement { align-self: end; justify-self: stretch; }
-  h1 { font-size: min(20.5vw, 12vh); margin-block: 2.5vh 3.6vh; }
-  .hero-copy { font-size: clamp(1rem, 3vw, 1.25rem); text-wrap: balance; }
-  .explore-link { margin-top: 1.6vh; }
+  h1 { font-size: min(20.5vw, 12vh); margin-block: 2.5vh .24em; }
 }
 @media (max-width: 700px) {
   body { font-size: 1rem; }
@@ -461,38 +450,23 @@ h1::after {
   .menu-button span { display: none; }
   .hero-actions { gap: .3rem; }
   .campaign-caption p { letter-spacing: .05em; gap: .4rem; }
-  .hero-copy { letter-spacing: -.012em; }
 }
 @media (aspect-ratio > 1/1) and (max-height: 600px) {
   :root { --gutter: 4vw; --edge: .5rem; }
   .hero { gap: .65rem; }
-  .campaign-images [data-tee] {
-    top: 1.25rem;
-    height: calc(100% - 1.25rem);
-    max-width: calc(178dvh - 2.25rem);
-    mask-image: linear-gradient(transparent, black 6%), linear-gradient(to right, transparent, black 24%);
-    mask-composite: intersect;
-  }
-  .hero-copy { font-size: 1rem; max-width: 51vw; }
+  .campaign-images [data-tee] { --footroom: 1.5rem; }
   h1 { font-size: min(10vw, 14vh); margin-block: .8rem 1.05rem; }
   .campaign-caption p { gap: .6rem; font-size: .75rem; letter-spacing: .08em; }
-  .explore-link { margin-top: .25rem; }
   .gallery-controls button { width: 44px; height: 44px; }
   .panel-scroll { padding-block: .75rem 2rem; }
 }
 @media (aspect-ratio > 1/1) and (max-height: 360px) {
   .hero { row-gap: .2rem; }
-  .campaign-images [data-tee="front"] {
-    --camera-start: scale(1.04) translate(1%, -.5%);
-    transform-origin: 75% 80%;
-  }
   h1 { margin-block: .5rem .9rem; }
-  .hero-copy { max-width: 55vw; }
 }
 @media (max-height: 650px) and (max-aspect-ratio: 1/1) {
   .hero-base { margin-top: .75rem; }
   h1 { font-size: min(18.5vw, 10.7vh); margin-block: .9rem 1.25rem; }
-  .explore-link { margin-top: .3rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }

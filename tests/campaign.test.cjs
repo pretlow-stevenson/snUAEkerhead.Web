@@ -18,7 +18,15 @@ test('the gallery contains the back, front and Dubai, with a caption for each', 
   assert.match(frames[2], /src="images\/dubai-/);
   const captions = html.split('<div class="campaign-caption">')[1].split('</div>')[0];
   assert.equal(captions.match(/<p\b/g).length, frames.length);
+  assert.equal(captions.match(/<p>(.*?)<\/p>/)[1], 'UAE × Japan');
   assert.equal(Number(html.match(/class="progress"><\/span>(\d+)/)[1]), frames.length);
+});
+
+test('the cover ends at the headline and the menu keeps a route to Exploration', () => {
+  const statement = html.split('<div class="hero-statement">')[1].split('<div class="hero-base">')[0];
+  assert.match(statement, /<\/h1>\s*<\/div>\s*$/);
+  const menu = html.split('<nav class="menu-nav"')[1].split('</nav>')[0];
+  assert.match(menu, /href="#exploration"/);
 });
 
 function createGallery() {

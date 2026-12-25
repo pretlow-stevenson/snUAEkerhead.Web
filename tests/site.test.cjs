@@ -77,7 +77,7 @@ function createSite(initialHash = '', options = {}) {
     set href(value) { this.attributes.href = value; }
     focus() { document.activeElement = this; }
     contains(element) {
-      return element !== body && element !== elements.get('menu-open') && element !== elements.get('hero-explore');
+      return element !== body && element !== elements.get('menu-open') && element !== elements.get('hero-contact');
     }
     querySelector(selector) {
       return elements.get(selector === '.panel-scroll' ? 'panel-scroll' : 'first-menu-link');
@@ -95,7 +95,7 @@ function createSite(initialHash = '', options = {}) {
 
   for (const id of [
     'site-menu', 'menu-open', 'menu-close', 'panel-back', 'panel-scroll', 'first-menu-link',
-    'hero-explore', 'menu-title', 'about-title', 'exploration-title', 'enquiries-title'
+    'hero-contact', 'menu-title', 'about-title', 'exploration-title', 'enquiries-title'
   ]) elements.set(id, new Element(id));
   for (const route of ['menu', 'about', 'exploration', 'enquiries']) {
     const pane = new Element('pane-' + route);
@@ -146,13 +146,13 @@ test('opening focuses the menu heading and repeated same-route rendering preserv
   assert.equal(site.document.activeElement.id, 'menu-close');
 });
 
-test('closing restores the exploration link and retains path and query', () => {
+test('closing restores the enquiries link and retains path and query', () => {
   const site = createSite();
-  site.elements.get('hero-explore').focus();
-  site.route('exploration');
+  site.elements.get('hero-contact').focus();
+  site.route('enquiries');
   site.dismiss();
   site.flushCloses();
-  assert.equal(site.document.activeElement.id, 'hero-explore');
+  assert.equal(site.document.activeElement.id, 'hero-contact');
   assert.equal(site.context.lastReplacedAddress, '/preview/?locale=en');
   assert.equal(site.body.classList.has('menu-is-open'), false);
   assert.equal(site.elements.get('menu-open').attributes['aria-expanded'], 'false');
@@ -204,9 +204,9 @@ test('Escape closes the panel through the same route and focus cleanup', async (
 
 test('a disconnected opener falls back to the menu trigger', () => {
   const site = createSite();
-  site.elements.get('hero-explore').focus();
-  site.route('exploration');
-  site.elements.get('hero-explore').isConnected = false;
+  site.elements.get('hero-contact').focus();
+  site.route('enquiries');
+  site.elements.get('hero-contact').isConnected = false;
   site.dismiss();
   site.flushCloses();
   assert.equal(site.document.activeElement.id, 'menu-open');

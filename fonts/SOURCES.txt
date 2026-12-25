@@ -17,7 +17,14 @@ Retrieved: 2026-11-07
 
 The webfont is served locally; the site makes no requests to Google Fonts.
 
-Wordmark, section titles and pull quotes: Newsreader
+Wordmark: Source Serif 4
+https://github.com/adobe-fonts/source-serif
+https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@18,325&display=swap
+https://fonts.gstatic.com/s/sourceserif4/v15/vEFF2_tTDB4M7-auWDN0ahZJW3IX2ih5nk3AucvU7f6kDXr4Y3qwzQ.woff2
+Latin WOFF2, roman, optical size 18 and weight 325, served locally.
+License: SourceSerif4-OFL.txt
+
+Section titles and pull quotes: Newsreader
 https://github.com/productiontype/Newsreader
 https://github.com/google/fonts/tree/main/ofl/newsreader
 Source: Newsreader[opsz,wght].ttf from the official Google Fonts repository.
