@@ -19,11 +19,6 @@ function canAnimate() {
   return !reducedMotion.matches && !document.hidden;
 }
 
-function updateMotion() {
-  const isPlaying = canAnimate() && !menu.open;
-  document.body.dataset.motion = isPlaying ? 'playing' : 'paused';
-}
-
 function cancelPanelTransition() {
   if (!panelTransition) return;
   clearTimeout(panelTransition.timeout);
@@ -128,7 +123,6 @@ function cleanUpDialog() {
   document.body.classList.remove('menu-is-open');
   openButton.setAttribute('aria-expanded', 'false');
   (returnFocus.isConnected ? returnFocus : openButton).focus({ preventScroll: true });
-  updateMotion();
 }
 
 function finishClose() {
@@ -140,7 +134,7 @@ function finishClose() {
 function beginClose() {
   cancelContentTransition();
   if (!menu.open || menu.dataset.phase === 'closing') return;
-  // Keep the native modal, scroll lock and background pause until the exit ends.
+  // Keep the native modal and scroll lock until the exit ends.
   waitForPanel('closing', finishClose);
 }
 
@@ -156,7 +150,6 @@ function beginOpen() {
   document.body.classList.add('menu-is-open');
   openButton.setAttribute('aria-expanded', 'true');
   waitForPanel('opening', () => { menu.dataset.phase = 'open'; });
-  updateMotion();
 }
 
 function settleMotionPreference() {
@@ -177,7 +170,6 @@ function settleMotionPreference() {
       else menu.dataset.phase = 'open';
     }
   }
-  updateMotion();
 }
 
 reducedMotion.addEventListener('change', settleMotionPreference);
@@ -193,7 +185,6 @@ function renderRoute() {
     if (requestedRoute !== null) viewRevision += 1;
     requestedRoute = null;
     beginClose();
-    updateMotion();
     return;
   }
   if (route === requestedRoute && menu.open && menu.dataset.phase !== 'closing') return;

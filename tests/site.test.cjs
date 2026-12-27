@@ -30,7 +30,7 @@ function createSite(initialHash = '', options = {}) {
     }
     assert.ok(remaining > 0, 'Transitions must settle without a timer loop');
   }
-  const body = { isConnected: true, classList: new Set(), dataset: {} };
+  const body = { isConnected: true, classList: new Set() };
   body.classList.remove = body.classList.delete;
   const documentHandlers = {};
   const document = {
@@ -176,7 +176,6 @@ test('the legacy invitation URL opens public Exploration and preserves its path 
   assert.equal(site.elements.get('site-menu').dataset.view, 'exploration');
   assert.equal(site.elements.get('pane-exploration').hidden, false);
   assert.equal(site.document.activeElement.id, 'exploration-title');
-  assert.equal(site.body.dataset.motion, 'paused');
 });
 
 test('unknown URLs close the panel and restore the trigger without rewriting the destination', () => {
@@ -187,7 +186,6 @@ test('unknown URLs close the panel and restore the trigger without rewriting the
   assert.equal(site.elements.get('menu-open').attributes['aria-expanded'], 'false');
   assert.equal(site.document.activeElement.id, 'menu-open');
   assert.equal(site.context.location.hash, '#an-unknown-anchor');
-  assert.equal(site.body.dataset.motion, 'playing');
 });
 
 test('Escape closes the panel through the same route and focus cleanup', async () => {
@@ -231,57 +229,21 @@ test('clicking a child inside the dialog does not enter backdrop dismissal', asy
   assert.equal(menu.open, true);
 });
 
-test('hero motion starts automatically on the landing page', () => {
-  const site = createSite();
-  assert.equal(site.body.dataset.motion, 'playing');
-});
+for (const preference of ['reducedMotion', 'hidden']) {
+  test('the dialog opens and navigates immediately when starting with ' + preference, () => {
+    const site = createSite('#menu', { [preference]: true, manualTransitions: true });
+    const menu = site.elements.get('site-menu');
+    assert.equal(menu.dataset.phase, 'open');
+    site.route('exploration');
+    assert.equal(site.animations.length, 0);
+    assert.equal(site.document.activeElement.id, 'exploration-title');
+    site.dismiss();
+    assert.equal(menu.open, false);
+    assert.equal(site.document.activeElement.id, 'menu-open');
+  });
+}
 
-test('reduced motion is static on first render', () => {
-  const site = createSite('', { reducedMotion: true });
-  assert.equal(site.body.dataset.motion, 'paused');
-});
-
-test('a reduced-motion preference change suspends and restores a running image', () => {
-  const site = createSite();
-  site.setReducedMotion(true);
-  assert.equal(site.body.dataset.motion, 'paused');
-  site.setReducedMotion(false);
-  assert.equal(site.body.dataset.motion, 'playing');
-});
-
-test('hidden documents suspend motion and initial background loads do not animate', () => {
-  const site = createSite('', { hidden: true });
-  assert.equal(site.body.dataset.motion, 'paused');
-  site.setHidden(false);
-  assert.equal(site.body.dataset.motion, 'playing');
-  site.setHidden(true);
-  assert.equal(site.body.dataset.motion, 'paused');
-});
-
-test('dialog suspension and queued close/reopen cannot restart background motion', () => {
-  const site = createSite('#about');
-  assert.equal(site.body.dataset.motion, 'paused');
-  site.dismiss();
-  site.route('menu');
-  site.flushCloses();
-  assert.equal(site.elements.get('site-menu').open, true);
-  assert.equal(site.body.dataset.motion, 'paused');
-  site.dismiss();
-  site.flushCloses();
-  assert.equal(site.body.dataset.motion, 'playing');
-});
-
-test('closing the menu while the document is hidden does not restart motion', () => {
-  const site = createSite('#menu');
-  site.setHidden(true);
-  site.dismiss();
-  site.flushCloses();
-  assert.equal(site.body.dataset.motion, 'paused');
-  site.setHidden(false);
-  assert.equal(site.body.dataset.motion, 'playing');
-});
-
-test('dismissal keeps the modal and background pause until its actual exit completes', async () => {
+test('dismissal keeps the modal and scroll lock until the exit completes', async () => {
   const site = createSite('#about', { manualTransitions: true });
   site.flushTransitions();
   const menu = site.elements.get('site-menu');
@@ -289,7 +251,6 @@ test('dismissal keeps the modal and background pause until its actual exit compl
   assert.equal(menu.open, true);
   assert.equal(menu.dataset.phase, 'closing');
   assert.equal(site.body.classList.has('menu-is-open'), true);
-  assert.equal(site.body.dataset.motion, 'paused');
   assert.equal(site.elements.get('menu-open').attributes['aria-expanded'], 'true');
   await menu.dispatch('transitionend', { target: menu, propertyName: 'opacity' });
   assert.equal(menu.open, true);
@@ -298,7 +259,7 @@ test('dismissal keeps the modal and background pause until its actual exit compl
   await menu.dispatch('transitionend', { target: menu, propertyName: 'transform' });
   assert.equal(menu.open, false);
   assert.equal(site.document.activeElement.id, 'menu-open');
-  assert.equal(site.body.dataset.motion, 'playing');
+  assert.equal(site.body.classList.has('menu-is-open'), false);
   site.flushTransitions();
   site.flushCloses();
   assert.equal(menu.open, false);
@@ -327,7 +288,6 @@ test('reopening during exit reverses dismissal and ignores its stale completion'
   assert.equal(menu.dataset.view, 'exploration');
   assert.equal(menu.dataset.phase, 'opening');
   assert.equal(site.document.activeElement.id, 'exploration-title');
-  assert.equal(site.body.dataset.motion, 'paused');
   site.flushTransitions();
   site.flushCloses();
   assert.equal(menu.open, true);
@@ -491,9 +451,7 @@ test('hidden documents settle pending navigation and exit without waiting for th
   assert.equal(site.elements.get('site-menu').open, true);
   site.setHidden(true);
   assert.equal(site.elements.get('site-menu').open, false);
-  assert.equal(site.body.dataset.motion, 'paused');
-  site.setHidden(false);
-  assert.equal(site.body.dataset.motion, 'playing');
+  assert.equal(site.body.classList.has('menu-is-open'), false);
 });
 
 test('no-JS menu trigger starts hidden and local dependencies exist', () => {

@@ -10,7 +10,7 @@ Open http://127.0.0.1:4173/. Run the regression tests with Node.js.
 
 ```sh
 node --check site.js
-node --check campaign.js
+node --check shirt.js
 node --test tests/*.test.cjs
 ```
 
@@ -18,16 +18,14 @@ node --test tests/*.test.cjs
 
 - `index.html` contains the landing page, menu and three stories. Update both the dialog and the no-script text. A test checks that they match. Enquiries opens the visitor’s mail app at enquiries@snuaekerhead.ae.
 - `site.js` manages the dialog, fragment URLs, focus restoration, motion preferences and interrupted transitions. Opening and closing durations in the CSS must stay below their JavaScript timeout fallbacks.
-- `campaign.js` handles manual previous and next controls, keyboard navigation and horizontal swipes. Keep image order, captions and the total count in sync. Before showing a new image, the script waits for it to decode. A later selection supersedes any pending one.
-- Update the asset version in the HTML whenever a stylesheet or script changes. Keep the first image and its preload candidates and sizes identical. The social preview uses an absolute URL on the canonical domain in `CNAME`.
-- Validate the cover, gallery, keyboard focus, narrow phone landscape, tablet portrait, reduced motion and panel scrolling in a browser. The cover fits typical viewports and allows scrolling on exceptionally short screens or with enlarged text.
+- `shirt.js` enables the control once both images load. A 500 ms transition pulls the shirt back 3% and switches images at the lowest light. A second tap reverses the motion. Reduced motion switches views immediately. If the back fails to load, the front stays visible.
+- Update the asset version in the HTML whenever a stylesheet or script changes. Keep the shirt image and its preload candidates and sizes identical. The 1200 × 630 social preview uses an absolute URL on the canonical domain in `CNAME`.
+- Validate the cover, keyboard focus, narrow phone landscape, tablet portrait, reduced motion and panel scrolling in a browser. The cover fits typical viewports and allows scrolling on exceptionally short screens or with enlarged text.
 
 ## Art direction
 
-In Rotation opens with the UAE × Japan tee. The first two frames are generated views of the back (東京 above TOKYO just below the collar) and front (the multilingual chest print and the outside of the hem tag). The UAE flag faces out and the Japanese flag faces in. When changing the crop, check that the collar print and outer flag remain visible throughout the pan. A generated Dubai cityscape closes the gallery.
+The cover pairs “Always Exploring” with the UAE × Japan tee on solid black. The shirt sits to the right of the headline in landscape and above it in portrait. Click, tap or use the keyboard to switch between the chest print with its UAE hem tag and the small 東京 / TOKYO print below the back collar. The Arabic signature sits at the lower left. The menu uses warm graphite with ivory type and gold accents.
 
-The model wears the plastisol screen print. The lettering follows the drape of the shirt. Exploration shows the chest and collar embroidery studies together on a transparent background (`images/uae-japan-motifs.webp`). The Arabic signature uses the earlier supplied lettering.
-
-The opening pan of each image runs for up to 4.8 seconds. Switching between shirt views adds a short directional movement. Dubai uses a crossfade. Animations pause behind the dialog or in a hidden tab. Reduced motion disables animations and transitions.
+The plastisol screen print follows the drape of the shirt. Exploration shows the chest and collar embroidery studies together on a transparent background (`images/uae-japan-motifs.webp`).
 
 Source Serif 4 sets the wordmark. Anton sets the cover and menu, Newsreader the editorial headings, and Instrument Sans the reading text and controls. See `fonts/SOURCES.txt` for attribution and licenses. The sneaker favicon remains available in SVG, PNG, ICO and Apple touch formats.
