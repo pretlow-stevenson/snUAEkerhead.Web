@@ -77,9 +77,10 @@ test('the shirt waits for both images and switches immediately with reduced moti
 });
 
 test('both directions cut between prints at the dip and return to full size', async () => {
-  const { front, back, animations, click } = shirtFixture();
+  const { front, back, button, animations, click } = shirtFixture();
   for (const [from, to] of [[front, back], [back, front]]) {
     click();
+    assert.equal(button['aria-busy'], 'true');
     const out = animations.at(-1);
     assert.equal(out.image, from);
     assert.equal(out.options.direction, 'normal');
@@ -88,6 +89,7 @@ test('both directions cut between prints at the dip and return to full size', as
     out.finish();
     await out.finished;
     const incoming = animations.at(-1);
+    assert.equal(button['aria-busy'], 'true');
     assert.equal(from['aria-hidden'], 'true');
     assert.equal(to['aria-hidden'], 'false');
     assert.equal(incoming.image, to);
@@ -95,25 +97,42 @@ test('both directions cut between prints at the dip and return to full size', as
     assert.equal(incoming.options.duration + out.options.duration, 500);
     incoming.finish();
     await incoming.finished;
+    assert.equal(button['aria-busy'], 'false');
   }
   assert.equal(animations.length, 4);
 });
 
 test('another click reverses in place and a motion change settles the latest request', async () => {
-  const { front, back, animations, motion, click } = shirtFixture();
+  const { front, back, button, animations, motion, click } = shirtFixture();
   click();
   click();
   assert.equal(animations[0].reversed, true);
   animations[0].finish();
   await animations[0].finished;
   assert.equal(animations.length, 1);
+  assert.equal(button['aria-busy'], 'false');
   assert.equal(back['aria-hidden'], 'true');
   click();
   motion.matches = true;
   motion.dispatchEvent(new Event('change'));
   assert.equal(animations[1].cancelled, true);
+  assert.equal(button['aria-busy'], 'false');
   assert.equal(front['aria-hidden'], 'true');
   assert.equal(back['aria-hidden'], 'false');
+});
+
+test('the hem viewer uses a separate trigger and two matching, low-priority close-ups', () => {
+  assert.match(hero, /<button\b[^>]*id="hem-open"[^>]*aria-controls="hem-detail"[^>]*hidden/);
+  assert.match(html, /<script src="hem\.js[^"]*" defer>/);
+  const detail = html.match(/<dialog id="hem-detail"[^>]*>([\s\S]*?)<\/dialog>/)[1];
+  const photos = detail.match(/<img\b[^>]*>/g);
+  assert.deepEqual(photos.map(img => attribute(img, 'src')), ['images/hem-uae.webp', 'images/hem-japan.webp']);
+  assert.match(photos[1], /\shidden/);
+  const canvas = detail.match(/<canvas\b[^>]*>/)[0];
+  for (const img of photos) {
+    assert.equal(attribute(img, 'fetchpriority'), 'low');
+    for (const axis of ['width', 'height']) assert.equal(attribute(img, axis), attribute(canvas, axis));
+  }
 });
 
 test('the page does not load the previous carousel, strike or city photos', () => {

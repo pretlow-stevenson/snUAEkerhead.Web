@@ -105,6 +105,110 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--gold); outline-
   #shirt-flip:hover svg { opacity: .9; }
 }
 #shirt-flip:focus-visible svg { opacity: 1; color: var(--gold); }
+
+/* The flag sits at the same point in both resolutions of the front render.
+   The hit area runs from the flag itself to the marker beyond the fabric. */
+#hem-open {
+  position: absolute;
+  left: calc(69.8% - 22px);
+  top: 96.5%;
+  transform: translateY(-50%);
+  width: calc(16.5% + 44px);
+  height: 44px;
+  display: flex;
+  align-items: center;
+  padding: 0 10px 0 calc(22px + 2.45%);
+  color: var(--gold);
+  cursor: zoom-in;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+#hem-open::before { content: ''; flex: 1; height: 1px; background: currentColor; opacity: .55; }
+#hem-open svg { width: 24px; transition: transform .3s; }
+#hem-open:is(:hover,:focus-visible) { color: var(--white); }
+#hem-open:is(:hover,:focus-visible) svg { transform: scale(1.12); }
+.hero-shirt:first-child[aria-hidden="true"] ~ #hem-open,
+#shirt-flip[aria-busy="true"] + #hem-open { display: none; }
+.shirt-view:has(#hem-open:not([hidden])) #shirt-flip svg { right: 13.7%; bottom: 27%; }
+
+body:has(#hem-detail[open]) { overflow: hidden; }
+#hem-detail {
+  --photo-width: min(125vw, 110vh, 75rem);
+  --photo-width: min(125vw, 110dvh, 75rem);
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  background: #000;
+  color: var(--white);
+}
+#hem-detail::backdrop { background: transparent; }
+#hem-close {
+  position: absolute;
+  top: max(var(--edge), env(safe-area-inset-top));
+  right: max(var(--gutter), env(safe-area-inset-right));
+}
+#hem-flip {
+  position: absolute;
+  inset: 0;
+  width: min(100%, var(--photo-width));
+  height: 100%;
+  margin-inline: auto;
+  pointer-events: none;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+#hem-flip::before {
+  content: '';
+  position: absolute;
+  inset: max(0px, 46% - var(--photo-width) * .7) 0 auto;
+  bottom: calc(54% - var(--photo-width) * .25);
+  pointer-events: auto;
+}
+#hem-flip:focus-visible { outline: none; }
+.hem-photo {
+  position: absolute;
+  left: 50%;
+  top: 46%;
+  width: var(--photo-width);
+  aspect-ratio: 3/4;
+  translate: -49.4% -60%;
+  transform-origin: 49.4% 60%;
+  pointer-events: none;
+  mask-image: linear-gradient(to right, transparent, #000 18% 82%, transparent),
+              linear-gradient(transparent, #000 20%);
+  mask-composite: intersect;
+}
+.hem-photo > * { position: absolute; inset: 0; width: 100%; height: 100%; }
+.hem-prompt {
+  position: absolute;
+  top: calc(46% + var(--photo-width) * .25);
+  left: 50%;
+  translate: -50% -50%;
+  display: flex;
+  align-items: center;
+  gap: .85rem;
+  min-height: 44px;
+  pointer-events: auto;
+  font-weight: 600;
+  font-size: var(--utility);
+  letter-spacing: .13em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition: color .25s;
+}
+.hem-prompt svg { width: 22px; color: var(--gold); transform: scaleY(-1); }
+#hem-flip[data-inside] svg { transform: none; }
+#hem-flip:hover .hem-prompt { color: var(--gold); }
+#hem-flip:focus-visible .hem-prompt { outline: 2px solid var(--gold); outline-offset: 5px; }
+.hem-prompt::after { content: ''; position: absolute; inset: auto 0 0; height: 1px; background: var(--rule); }
+
 .arabic-art { grid-area: signature; width: 8.1rem; }
 .hero-top, .hero-actions { display: flex; align-items: center; }
 .hero-top { grid-area: header; justify-content: space-between; gap: 1rem; }

@@ -11,6 +11,7 @@ Open http://127.0.0.1:4173/. Run the regression tests with Node.js.
 ```sh
 node --check site.js
 node --check shirt.js
+node --check hem.js
 node --test tests/*.test.cjs
 ```
 
@@ -19,6 +20,8 @@ node --test tests/*.test.cjs
 - `index.html` contains the landing page, menu and three stories. Update both the dialog and the no-script text. A test checks that they match. Enquiries opens the visitor’s mail app at enquiries@snuaekerhead.ae.
 - `site.js` manages the dialog, fragment URLs, focus restoration, motion preferences and interrupted transitions. Opening and closing durations in the CSS must stay below their JavaScript timeout fallbacks.
 - `shirt.js` enables the control once both images load. A 500 ms transition pulls the shirt back 3% and switches images at the lowest light. A second tap reverses the motion. Reduced motion switches views immediately. If the back fails to load, the front stays visible.
+- `hem.js` opens the front tag in a native dialog once both close-ups decode. Tap the fabric or “Flip the hem” to turn it over. Tap again to reverse, or use Escape to close. Reduced motion skips both the zoom and the fold.
+- The fold traces the seam in the 1080 × 1440 images. If the framing changes, check the edge coordinates in `hem.js`, the photo origin in `.hem-photo` and the marker in `#hem-open` against the new assets.
 - Update the asset version in the HTML whenever a stylesheet or script changes. Keep the shirt image and its preload candidates and sizes identical. The 1200 × 630 social preview uses an absolute URL on the canonical domain in `CNAME`.
 - Validate the cover, keyboard focus, narrow phone landscape, tablet portrait, reduced motion and panel scrolling in a browser. The cover fits typical viewports and allows scrolling on exceptionally short screens or with enlarged text.
 

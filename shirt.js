@@ -18,6 +18,7 @@
     motion?.cancel();
     motion = null;
     showRequested();
+    button.setAttribute('aria-busy', 'false');
   }
 
   function playHalf(direction) {
@@ -31,7 +32,10 @@
       if (motion !== animation) return;
       motion = null;
       animation.cancel();
-      if (visible === requested) return;
+      if (visible === requested) {
+        button.setAttribute('aria-busy', 'false');
+        return;
+      }
       // Cut at the dimmest frame. Only one print is ever visible.
       showRequested();
       playHalf('reverse');
@@ -42,6 +46,7 @@
     requested = requested === front ? back : front;
     button.setAttribute('aria-label', 'Show ' + (requested === back ? 'front' : 'back') + ' of the UAE × Japan T-shirt');
     if (reducedMotion.matches || document.hidden || !visible.animate) return settle();
+    button.setAttribute('aria-busy', 'true');
     if (motion) motion.reverse();
     else playHalf('normal');
   }
