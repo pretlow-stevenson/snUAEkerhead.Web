@@ -433,6 +433,9 @@ h1 span { display: block; }
   .menu-button { gap: .5rem; }
   .menu-button svg { width: 23px; }
   .arabic-art { width: 6.4rem; }
+  :where([data-pane="about"], [data-pane="exploration"], #about, #exploration) .content-copy > p,
+  .destination > p:not(.artwork-label) { text-wrap: wrap; letter-spacing: -.01em; }
+  .keep-together { display: inline-block; max-width: 100%; }
 }
 @media (max-width: 380px) {
   .menu-button { width: 44px; justify-content: end; }
